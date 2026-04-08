@@ -1,0 +1,120 @@
+import 'package:flutter/material.dart';
+
+void main() => runApp(RelaxationExercisesApp());
+
+class RelaxationExercisesApp extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      title: 'Relaxation Exercises Collection',
+      theme: ThemeData(
+        primarySwatch: Colors.blue,
+      ),
+      home: ExercisesListPage(),
+    );
+  }
+}
+
+class ExercisesListPage extends StatelessWidget {
+  final List<Map<String, String>> exercises = [
+    {
+      'title': 'Deep Breathing',
+      'description':
+          'Take slow, deep breaths. Inhale for 4 seconds, hold for 4 seconds, exhale for 4 seconds. Repeat for 2 minutes.',
+    },
+    {
+      'title': 'Progressive Muscle Relaxation',
+      'description':
+          'Tense and relax muscle groups sequentially from toes to head. Focus on the difference in sensation.',
+    },
+    {
+      'title': 'Mindfulness Meditation',
+      'description':
+          'Sit comfortably, focus on your breathing or a mantra. Notice thoughts without judgment.',
+    },
+    {
+      'title': 'Stretching',
+      'description':
+          'Perform gentle stretching for neck, shoulders, back, and legs to release tension.',
+    },
+    {
+      'title': 'Visualization',
+      'description':
+          'Imagine a peaceful scene, like a beach or forest, to calm your mind.',
+    },
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: Text('Relaxation Exercises'),
+      ),
+      body: ListView.builder(
+        itemCount: exercises.length,
+        itemBuilder: (context, index) {
+          final exercise = exercises[index];
+          return ListTile(
+            title: Text(exercise['title']!),
+            trailing: Icon(Icons.arrow_forward),
+            onTap: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (_) => ExerciseDetailPage(
+                    title: exercise['title']!,
+                    description: exercise['description']!,
+                  ),
+                ),
+              );
+            },
+          );
+        },
+      ),
+    );
+  }
+}
+
+class ExerciseDetailPage extends StatelessWidget {
+  final String title;
+  final String description;
+
+  ExerciseDetailPage({required this.title, required this.description});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: Text(title),
+      ),
+      body: Padding(
+        padding: EdgeInsets.all(16.0),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              'How to perform:',
+              style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+            ),
+            SizedBox(height: 10),
+            Text(
+              description,
+              style: TextStyle(fontSize: 16),
+            ),
+            Spacer(),
+            Center(
+              child: ElevatedButton(
+                onPressed: () {
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    SnackBar(content: Text('Stay relaxed!')),
+                  );
+                },
+                child: Text('Start Exercise'),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
